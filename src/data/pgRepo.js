@@ -1,6 +1,6 @@
 // =============================================================
 //  Repository แบบ PostgreSQL — interface เดียวกับ mockRepo.js
-//  โครงสร้างตาราง: migration.sql (root) · ข้อมูลตั้งต้น: data.sql (root)
+//  โครงสร้างตาราง: db/migration.sql · ข้อมูลตั้งต้น: db/seed.sql (รันด้วย npm run migrate)
 //  คืนค่าเป็น camelCase, DATE เป็น 'YYYY-MM-DD', TIMESTAMPTZ เป็น ISO string,
 //  NUMERIC/BIGINT เป็น number — ให้ API ส่งข้อมูลรูปแบบเดียวกับตอนใช้ mock
 // =============================================================
@@ -14,7 +14,10 @@ types.setTypeParser(1082, (v) => v);          // DATE        → 'YYYY-MM-DD'
 types.setTypeParser(1700, (v) => Number(v));  // NUMERIC     → number
 types.setTypeParser(20, (v) => Number(v));    // BIGINT      → number (id ของ log, count)
 
-export const pool = new Pool({ connectionString: config.databaseUrl });
+export const pool = new Pool({
+  connectionString: config.databaseUrl,
+  options: `-c timezone=${config.dbTimezone}`, // DB ของระบบ deploy มักเป็น UTC
+});
 
 // TIMESTAMPTZ มาเป็น Date → แปลงเป็น ISO string
 const normalize = (row) => {
@@ -134,7 +137,7 @@ export default {
   // ตรวจทั้งการเชื่อมต่อ และว่ารัน migration.sql แล้ว
   async ping() {
     const { rows } = await pool.query(`SELECT to_regclass('public.schema_migrations') AS t`);
-    if (!rows[0].t) throw new Error('ยังไม่พบตาราง schema_migrations — กรุณารัน migration.sql ก่อน');
+    if (!rows[0].t) throw new Error('ยังไม่พบตาราง schema_migrations — กรุณารัน npm run migrate ก่อน');
     return true;
   },
   async nextId(name) {

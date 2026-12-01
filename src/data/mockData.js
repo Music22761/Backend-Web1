@@ -1,5 +1,5 @@
 // =============================================================
-//  Mock data (in-memory) — โครงสร้างตรงกับ migration.sql (root)
+//  Mock data (in-memory) — โครงสร้างตรงกับ db/migration.sql
 //  เมื่อพร้อมต่อ PostgreSQL ให้เปลี่ยน services/* ไปใช้ query จริง
 // =============================================================
 import bcrypt from 'bcryptjs';

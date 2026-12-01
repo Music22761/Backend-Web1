@@ -1,7 +1,7 @@
 // =============================================================
 //  จุดเดียวที่เลือกแหล่งข้อมูล — routes/services ใช้ `repo` เท่านั้น
 //  DATA_SOURCE=mock      → mockRepo.js (array ใน memory, รีสตาร์ทแล้วรีเซ็ต)
-//  DATA_SOURCE=postgres  → pgRepo.js   (ต้องตั้ง DATABASE_URL และรัน migration.sql + data.sql)
+//  DATA_SOURCE=postgres  → pgRepo.js   (ต้องตั้ง DATABASE_URL และรัน npm run migrate — ไฟล์ SQL อยู่ที่ db/)
 // =============================================================
 import { config } from '../config.js';
 

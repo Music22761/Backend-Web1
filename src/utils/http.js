@@ -10,8 +10,8 @@ export class HttpError extends Error {
 export const asyncHandler = (fn) => (req, res, next) =>
   Promise.resolve(fn(req, res, next)).catch(next);
 
-export const getIp = (req) =>
-  (req.headers['x-forwarded-for'] || '').split(',')[0].trim() || req.socket?.remoteAddress || 'unknown';
+// req.ip เคารพ 'trust proxy' — อ่าน X-Forwarded-For เฉพาะเมื่อมาจาก proxy ที่เชื่อถือ (ปลอม IP ไม่ได้)
+export const getIp = (req) => req.ip || req.socket?.remoteAddress || 'unknown';
 
 // อ่าน page/pageSize จาก query string
 export function pageParams(query = {}) {

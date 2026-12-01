@@ -16,7 +16,7 @@ const app = express();
 app.use(helmet());
 app.use(cors({ origin: config.corsOrigin, credentials: true }));
 app.use(express.json({ limit: '1mb' }));
-app.set('trust proxy', true);
+app.set('trust proxy', config.trustProxy);
 
 app.get('/api/health', async (_req, res) => {
   try {
@@ -60,12 +60,12 @@ try {
   await repo.ping();
 } catch (err) {
   console.error(`❌ เชื่อมต่อฐานข้อมูลไม่ได้ (DATA_SOURCE=${dataSource}): ${err.message}`);
-  console.error('   ตรวจ DATABASE_URL ใน Backend/.env และว่ารัน migration.sql + data.sql แล้ว');
+  console.error('   ตรวจ DATABASE_URL และว่ารัน npm run migrate แล้ว');
   process.exit(1);
 }
 
-app.listen(config.port, () => {
-  console.log(`✅ API running on http://localhost:${config.port}  (data source: ${dataSource})`);
+app.listen(config.port, config.host, () => {
+  console.log(`✅ API running on http://${config.host}:${config.port}  (data source: ${dataSource})`);
   console.log('   Demo accounts (password: password123)');
   console.log('   - admin@company.com    (Admin)');
   console.log('   - hr@company.com       (HR)');
